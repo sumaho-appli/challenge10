@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>チャレンジ10</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#FFF8EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="チャレンジ10">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--ink:#3a3330;--sub:#8a7f78;--main:#FF8A5B;--mint:#5CC8A8;--sky:#6FB6F0;--line:#F1E6DA}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c",sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{max-width:440px;margin:0 auto;padding:18px 18px 40px}
+.badge{display:inline-block;font-size:11px;background:#3a3330;color:#fff;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+h1{font-size:20px;margin:0 0 4px;font-weight:800}
+.lead{color:var(--sub);font-size:13px;margin:0 0 16px;line-height:1.7}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 0 var(--line);margin-bottom:14px}
+.btn{display:block;width:100%;border:none;border-radius:18px;padding:16px;font-family:inherit;font-size:17px;font-weight:800;color:#fff;background:var(--main);box-shadow:0 5px 0 #E06A3B;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #E06A3B}
+.btn.mint{background:var(--mint);box-shadow:0 5px 0 #3FA587}
+.btn.kid{background:linear-gradient(135deg,#FFB347,#FF8A5B);font-size:22px;padding:22px;border-radius:24px}
+.btn.ghost{background:#fff;color:var(--sub);box-shadow:0 3px 0 var(--line);font-size:14px;padding:12px;border:2px solid var(--line)}
+.btn:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 4px;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.chip.on{border-color:var(--main);background:#FFF0E8;color:#D2562A}
+.chip .ic{display:block;font-size:26px;margin-bottom:3px}
+input.txt,textarea.txt{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font-family:inherit;font-size:16px}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.day{font-weight:800;font-size:15px}.day b{font-size:26px;color:var(--main)}
+.pill{font-size:12px;background:#fff;border-radius:99px;padding:4px 10px;color:var(--sub);border:1px solid var(--line)}
+.stamps{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #E8D9C8;display:flex;align-items:center;justify-content:center;font-size:10px;color:#CDBBA8;font-weight:700}
+.st.done{border:none;background:radial-gradient(circle at 35% 35%,#FFD27A,#FF9F45);color:#fff}
+.st.gold{background:radial-gradient(circle at 35% 35%,#FFF6C8,#E8B400);box-shadow:0 0 0 2px #FFE27A}
+/* 金色のカプセル（当たり） */
+.goldc{background:linear-gradient(135deg,#FFF3A8,#F2C230 45%,#C99400)!important;box-shadow:0 0 12px #FFD54A}
+.atari{position:absolute;left:50%;top:44px;translate:-50% 0;font-size:17px;font-weight:800;color:#B07F00;background:#FFF8D6;border:2px solid #F2C230;border-radius:99px;padding:4px 14px;white-space:nowrap;animation:pop .6s;z-index:2}
+.zukan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.zk{border-radius:18px;padding:12px 4px;text-align:center;background:#FBF5EE;border:2px dashed #E8D9C8}
+.zk .ic{font-size:30px;filter:grayscale(1) brightness(.2);opacity:.18}
+.zk .nm{font-size:12px;font-weight:700;color:#CDBBA8;margin-top:4px}
+.zk.got{background:#FFF3E2;border:2px solid #FFC98A}.zk.got .ic{filter:none;opacity:1}.zk.got .nm{color:var(--ink)}
+.zk .n{font-size:11px;color:var(--main);font-weight:800}
+.zk.pop{animation:pop .6s}
+.zk{position:relative}.zk.best{background:#FFF8D6;border:2px solid #F2C230}
+.zk .bb{position:absolute;top:-8px;right:-6px;font-size:20px}
+/* 最後の質問 */
+.final{border:3px solid #F2C230;background:linear-gradient(#FFFBEA,#fff)}
+.final .q{font-size:20px;font-weight:800;line-height:1.5;margin:6px 0 4px}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.handoff{background:#FFF0E8;border-radius:16px;padding:10px 12px;font-size:13px;font-weight:700;color:#D2562A;text-align:center;margin-bottom:12px}
+.caps{display:flex;justify-content:center;gap:16px;margin:8px 0 4px}
+/* ガチャガチャ */
+.gacha{position:relative;width:170px;margin:2px auto 0;cursor:pointer}
+.globe{position:relative;height:124px;border-radius:85px 85px 10px 10px;background:radial-gradient(circle at 30% 25%,#fff 0 12%,#EEF7FF 40%,#DDEEFB);border:4px solid #fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.04),0 0 0 2px var(--line);overflow:hidden}
+.mini{position:absolute;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.mini:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff;border-radius:0 0 17px 17px}
+.globe.shake .mini{animation:jig .18s ease-in-out 5}
+@keyframes jig{0%,100%{translate:0 0}25%{translate:-4px 3px}75%{translate:4px -3px}}
+.gbody{position:relative;height:74px;margin-top:-4px;background:linear-gradient(#FF9C72,var(--main));border-radius:8px 8px 16px 16px;box-shadow:0 5px 0 #E06A3B}
+.outlet{position:absolute;left:16px;bottom:12px;width:50px;height:38px;background:#7a3b22;border-radius:10px 10px 6px 6px;overflow:hidden}
+.handle{position:absolute;right:18px;top:11px;width:52px;height:52px;border-radius:50%;border:none;background:#fff;box-shadow:0 3px 0 #E06A3B;cursor:pointer;padding:0}
+.handle:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:12px;margin-top:-6px;background:#F1E6DA;border-radius:6px}
+.handle.turn{transition:transform 1s cubic-bezier(.4,0,.3,1);transform:rotate(540deg)}
+.gacha:not(.busy) .handle{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-25deg)}94%{transform:rotate(10deg)}}
+.drop{position:absolute;left:8px;top:4px;width:34px;height:34px;border-radius:50%;animation:dropin .45s cubic-bezier(.3,1.6,.5,1)}
+.drop:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff;border-radius:0 0 17px 17px}
+@keyframes dropin{from{transform:translateY(-40px)}to{transform:none}}
+/* 出てきたカプセル（タップして開ける） */
+.popc{position:absolute;right:-34px;bottom:-6px;width:70px;height:70px;border:none;padding:0;border-radius:50%;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18);animation:rollout .7s cubic-bezier(.3,1.4,.5,1),bob 1.4s ease-in-out .7s infinite;z-index:3}
+.popc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff;border-radius:0 0 35px 35px;border-top:3px solid rgba(0,0,0,.06)}
+@keyframes rollout{from{transform:translate(-110px,-10px) rotate(-300deg) scale(.5)}to{transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tapme{position:absolute;right:-46px;bottom:-34px;background:#FFC94D;color:#5a3d00;font-size:13px;font-weight:800;border-radius:99px;padding:4px 12px;white-space:nowrap;box-shadow:0 3px 0 #E0A800;animation:fi .4s;z-index:3}
+.spin{margin-top:22px;font-size:20px;padding:16px;background:linear-gradient(135deg,#FF9A3C,#F4436C);box-shadow:0 5px 0 #C9304F}
+.spin:active{box-shadow:0 2px 0 #C9304F}
+.spinNote{font-size:12px;color:var(--sub);margin:8px 0 0}
+/* 下のタブ */
+#s-home{padding-bottom:84px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;max-width:146px;border:none;background:none;font-family:inherit;font-size:12px;font-weight:800;color:#B8ACA3;cursor:pointer;padding:4px 0}
+.tabs button .ti{display:block;font-size:24px;filter:grayscale(1);opacity:.55;margin-bottom:2px}
+.tabs button.on{color:#D2562A}.tabs button.on .ti{filter:none;opacity:1}
+.tabs button.on:after{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--main);margin:3px auto 0}
+.cap{width:80px;height:80px;border-radius:50%;border:none;cursor:pointer;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.12);animation:wig .9s ease infinite}
+.cap:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff;border-radius:0 0 40px 40px;border-top:3px solid rgba(0,0,0,.06)}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.capbig{width:110px;height:110px;margin:0 auto 10px;position:relative;animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
+.capbig .t,.capbig .b{position:absolute;left:0;width:110px;height:55px}
+.capbig .t{top:0;border-radius:55px 55px 0 0;transition:transform .5s}
+.capbig .b{bottom:0;border-radius:0 0 55px 55px;background:#fff;border:3px solid #eee;border-top:none}
+.capbig.open .t{transform:translateY(-40px) rotate(-25deg)}
+@keyframes drop{0%{transform:translateY(-80px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.odai{text-align:center;animation:fi .5s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:99px;padding:4px 12px;margin-bottom:10px}
+.q{font-size:22px;font-weight:800;line-height:1.5;margin:4px 0 8px}
+.hint{font-size:13px;color:var(--sub);line-height:1.7}
+.aim{margin-top:6px}
+.aim summary{list-style:none;cursor:pointer;font-size:12px;color:var(--sub);display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:99px}
+.aim summary::-webkit-details-marker{display:none}
+.aim summary:after{content:" ▼";font-size:10px}
+.aim[open] summary:after{content:" ▲"}
+.aim .hint{margin-top:10px;text-align:left;background:#FBF5EE;border-radius:12px;padding:10px 12px}
+.sec{font-size:15px;font-weight:800;margin:0 0 10px}
+.small{font-size:12px;color:var(--sub);line-height:1.7}
+.step{font-size:11px;font-weight:800;color:#fff;background:var(--sky);border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:8px}
+.result{border-radius:16px;padding:12px;font-size:14px;font-weight:700;text-align:center;margin-bottom:14px;animation:fi .4s}
+.counter{text-align:center}.counter .num{font-size:38px;font-weight:800;color:var(--mint);line-height:1.1}.counter .lbl{font-size:13px;color:var(--sub)}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}
+.bar .nm{width:84px;flex:none}.bar .tr{flex:1;height:10px;background:#F4ECE3;border-radius:99px;overflow:hidden}
+.bar .fl{height:100%;background:var(--mint);border-radius:99px;transition:width .8s}.bar .ct{width:30px;text-align:right;color:var(--sub)}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);background:#fff;border-radius:26px;padding:22px 30px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:all .3s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.toast .big{font-size:52px}.toast .m{font-weight:800;font-size:17px;margin-top:4px}
+.cf{position:fixed;top:-10px;width:9px;height:14px;z-index:19;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.cert{text-align:center;border:4px double #FFB347;border-radius:22px;padding:24px 16px;background:linear-gradient(#FFFDF7,#FFF3DC)}
+.cert .ttl{font-size:24px;font-weight:800;color:#E07B2E;margin:6px 0}
+.li{display:flex;gap:8px;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.li:last-child{border:none}.li span{flex:none;width:42px;font-size:11px;color:var(--sub);padding-top:2px}
+.osTabs{display:flex;gap:8px;margin-bottom:12px}
+.osTabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;font-family:inherit;font-weight:800;font-size:15px;color:var(--sub);cursor:pointer}
+.osTabs button.on{border-color:var(--main);color:#D2562A;background:#FFF0E8}
+.note{background:#FFF7DA;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.7;margin-bottom:12px}
+.gstep{display:flex;gap:12px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 3px 0 var(--line);margin-bottom:10px;font-size:15px}
+.gn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mock{display:flex;align-items:center;gap:10px;margin-top:8px;background:#F4F1EE;border-radius:12px;padding:8px 12px;font-size:14px}
+.mock .ico{width:34px;height:34px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;color:#2F7BEA;flex:none}
+.mock .appic{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FFB347,#FF8A5B);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.demo{margin-top:20px;border-top:2px dashed var(--line);padding-top:12px}
+.minna{text-align:center;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:0 0 12px}
+.minna b{font-size:18px;color:var(--mint);margin:0 2px}
+.minna.bump b{display:inline-block;animation:pop .6s}
+.minna{cursor:pointer}
+/* よさの木 */
+.tree svg{display:block;width:100%;height:auto;max-height:205px;margin:0 auto}
+.tree .lf{transform-box:fill-box;transform-origin:center}
+.tree .new{animation:leafin 1.2s ease-out}
+@keyframes leafin{0%{transform:scale(0) rotate(-90deg);opacity:0}60%{transform:scale(1.8)}100%{transform:none;opacity:1}}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;margin-top:8px}
+.legend div{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.legend i{width:12px;height:12px;border-radius:50%;flex:none}
+.legend span{margin-left:auto;color:var(--sub);font-weight:700}
+.tabs button{max-width:110px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- 1 はじめに -->
+<section id="s-start">
+  <span class="badge">β版（試用版）</span>
+  <h1>保護者も一緒に<br>チャレンジ10 🌱</h1>
+  <p class="lead">1日1回、表示された問いかけをお子さんにしていただき、その内容を記録します。所要時間は10秒程度です。<br>10日間の記録は「いいところ図鑑」としてまとまります。</p>
+  <div class="card">
+    <p class="sec">お子さんの学年</p>
+    <div class="grid" id="gradeGrid"></div>
+    <p class="sec" style="margin-top:16px">お子さんの呼び名（任意）</p>
+    <input class="txt" id="nick" placeholder="例：たろう　※この端末の中だけで使います">
+  </div>
+  <p class="small" style="margin:0 0 12px">※ 学年と記録の件数は、取り組みの集計のため自動で送信されます。お名前や入力した呼び名は送信されません。</p>
+  <button class="btn" id="startBtn" disabled>始める</button>
+  <button class="btn ghost" id="guideBtn" style="margin-top:12px">📲 ホーム画面に追加する方法</button>
+</section>
+
+
+<!-- 使い方 -->
+<section id="s-guide" class="hidden">
+  <h1>ホーム画面に追加する方法</h1>
+  <p class="lead">追加すると、アプリのようにアイコンから毎日開けます。<br>（追加しなくても、配信アプリのリンクから毎回開けば参加できます）</p>
+  <div class="osTabs"><button class="on" data-os="ios">iPhone</button><button data-os="android">Android</button></div>
+
+  <div id="g-ios">
+    <div class="gstep"><div class="gn">1</div><div><b>まず、ブラウザ（Safari）で開く</b><div class="mock"><span class="ico">↗︎</span>Safariで開く／ブラウザで開く</div><p class="small">配信アプリやLINEのリンクから開くと、そのアプリの中で表示されます。画面の右上や右下のメニューから、上のどちらかを押してください。<br>※ すでにSafariで開いている場合は、2へ進んでください。</p></div></div>
+    <div class="gstep"><div class="gn">2</div><div><b>画面下の共有ボタンを押す</b><div class="mock"><span class="ico">⬆︎</span><span class="small">四角から矢印が出ているボタン</span></div></div></div>
+    <div class="gstep"><div class="gn">3</div><div><b>「ホーム画面に追加」を選ぶ</b><div class="mock"><span class="ico">⊞</span>ホーム画面に追加</div><p class="small">見つからないときは、メニューを下にスクロールしてください。</p></div></div>
+    <div class="gstep"><div class="gn">4</div><div><b>右上の「追加」を押す</b><div class="mock"><span class="appic">🌱</span>チャレンジ10</div><p class="small">ホーム画面にアイコンができれば完了です。</p></div></div>
+  </div>
+
+  <div id="g-android" class="hidden">
+    <div class="gstep"><div class="gn">1</div><div><b>まず、ブラウザで開く</b><div class="mock"><span class="ico">↗︎</span>ブラウザで開く</div><p class="small">配信アプリやLINEのリンクから開くと、そのアプリの中で表示されます。右上の「︙」などのメニューから「ブラウザで開く」を押してください。<br>※ すでにChromeなどのブラウザで開いている場合は、2へ進んでください。</p></div></div>
+    <div class="gstep"><div class="gn">2</div><div><b>右上の「︙」（メニュー）を押す</b><div class="mock"><span class="ico">︙</span><span class="small">縦に点が3つ並んだボタン</span></div></div></div>
+    <div class="gstep"><div class="gn">3</div><div><b>「ホーム画面に追加」を選ぶ</b><div class="mock"><span class="ico">📲</span>ホーム画面に追加</div><p class="small">機種によっては「アプリをインストール」と表示されます。その場合はそちらを押してください。</p></div></div>
+    <div class="gstep"><div class="gn">4</div><div><b>「インストール」を選ぶ</b><div class="mock"><span class="ico">✅</span>インストール</div><p class="small">「ショートカットを作成」と2つ出た場合は、「インストール」を選んでください。アプリのような全画面で開けます。<br>ホーム画面に🌱のアイコンができれば完了です。</p></div></div>
+  </div>
+
+  <div class="card" style="margin-top:6px">
+    <p class="sec">毎日の使い方</p>
+    <p class="small" style="margin:0">アイコンを開く → ガチャを回してカプセルを開ける → お子さんに声をかける → 「声をかけました」 → 話の分野を1つ選ぶ。<br>毎日の通知はありません。夕食後など、時間を決めておくと続けやすくなります。</p>
+  </div>
+  <button class="btn" id="guideBack">戻る</button>
+</section>
+
+<!-- 2 ホーム -->
+<section id="s-home" class="hidden">
+  <div class="top"><div class="day"><span id="roundLbl"></span><b id="dayNum">1</b> 日目 / 10日</div><span class="pill" id="gradeLbl"></span></div>
+  <p class="minna hidden" id="minna">🌳 学園のよさの木：<b id="minnaNum">0</b> 枚の葉っぱ ›</p>
+
+  <div id="tab-gacha">
+  <div id="homeMain" class="card" style="text-align:center">
+    <p class="sec" id="pickMsg"></p>
+    <div class="gacha" id="gacha">
+      <div class="globe" id="globe"></div>
+      <div class="gbody"><div class="outlet" id="outlet"></div><button class="handle" id="handle" aria-label="ハンドルを回す"></button></div>
+    </div>
+    <button class="btn spin" id="spinBtn">🎰 ガチャをまわす！</button>
+    <p class="spinNote" id="spinNote">1日1回。出たお題で、お子さんに声をかけてみよう</p>
+  </div>
+  <div id="homeLock" class="card hidden" style="text-align:center">
+    <div style="font-size:38px" id="lockIc">🔒</div>
+    <p class="sec" style="margin:6px 0 4px" id="lockTtl"></p>
+    <p class="small" id="lockMsg" style="margin:0"></p>
+  </div>
+  <div id="homeDone" class="card hidden" style="text-align:center">
+    <div style="font-size:38px">✅</div>
+    <p class="sec" style="margin:6px 0 4px">本日の記録は完了しています</p>
+    <p class="small">次回は明日以降に記録できます。</p>
+  </div>
+
+  <div class="card" style="padding:12px 14px">
+    <p class="small" style="margin:0;font-weight:700">10日間のスタンプ</p>
+    <div class="stamps" id="stamps" style="margin-top:8px"></div>
+  </div>
+  </div>
+
+  <div id="tab-zukan" class="hidden">
+  <div class="card">
+    <p class="sec" id="zukanTtl"></p>
+    <div class="zukan" id="zukan"></div>
+    <p class="small" id="zukanHint" style="text-align:center;margin:10px 0 0"></p>
+  </div>
+  </div>
+
+  <div id="tab-tree" class="hidden">
+  <div class="card tree" style="padding:14px 14px 12px">
+    <p class="sec" style="margin:0">🌳 学園のよさの木</p>
+    <p class="small" id="treeSub" style="margin:2px 0 6px"></p>
+    <div id="treeSvg"></div>
+    <p class="small" id="treeNote" style="margin:6px 0 0;text-align:center;font-weight:700"></p>
+    <div class="legend" id="treeLegend"></div>
+  </div>
+  <p class="small" style="margin:0 4px">ご家庭で「やったよ」を記録するたびに、学園の木に葉っぱが1枚増えます。葉っぱの色は、お子さんの話の分野です。♡は子どもから聞いてくれた「逆質問」の日、つぼみは分野を選ばなかった日です。</p>
+  </div>
+
+  <div id="tab-kiroku" class="hidden">
+  <div class="card"><p class="sec" id="kTtl">きろく</p><div id="kList"></div></div>
+  <button class="btn ghost" id="guideBtn2">📲 ホーム画面に追加する方法</button>
+  <p style="text-align:center;margin-top:24px"><a href="#" id="resetLink" class="small" style="color:var(--sub)">記録をすべて消して、最初からやり直す</a></p>
+  </div>
+
+  <nav class="tabs">
+    <button data-tab="gacha" class="on"><span class="ti">🎰</span>ガチャ</button>
+    <button data-tab="zukan"><span class="ti">📖</span>図鑑</button>
+    <button data-tab="tree"><span class="ti">🌳</span>よさの木</button>
+    <button data-tab="kiroku"><span class="ti">🗒️</span>きろく</button>
+  </nav>
+
+
+</section>
+
+<!-- 3 お題 -->
+<section id="s-odai" class="hidden">
+  <div class="top"><div class="day"><b id="dayNum2">1</b> 日目のお題</div></div>
+  <div class="card" style="padding:24px 18px">
+    <div class="capbig" id="capbig"><div class="t" id="capTop"></div><div class="b"></div></div>
+    <div class="odai hidden" id="odaiBox">
+      <span class="tag" id="oTag"></span>
+      <div class="q" id="oQ"></div>
+      <details class="aim" id="oAim"><summary>この問いかけのねらい</summary><div class="hint" id="oHint"></div></details>
+    </div>
+  </div>
+
+  <div id="didWrap" class="hidden">
+    <button class="btn mint" id="didBtn">声をかけました</button>
+  </div>
+
+  <!-- 何の話だったか -->
+  <div id="catWrap" class="hidden">
+    <div class="card">
+            <p class="sec" id="catTtl"></p>
+      <div class="grid" id="catGrid"></div>
+    </div>
+    <button class="btn ghost" id="catSkip">今回は特に話がなかった</button>
+    <p class="small" style="text-align:center;margin-top:8px">お子さんから話がなかった日も、声をかけたことが記録として残ります。</p>
+  </div>
+
+</section>
+
+<!-- 4 達成 -->
+<section id="s-cert" class="hidden">
+  <div class="card final" id="finalCard" style="text-align:center">
+    <p class="small" style="margin:0;font-weight:800;color:#B07F00">🏁 最後の質問</p>
+    <div class="q">「この10日間で、<br>一番がんばったことは何？」</div>
+    <p class="small" style="margin:0 0 12px">10日間をふり返って、お子さんに聞いてみてください。答えを聞いたら、どの分野の話だったかを選んでください。</p>
+    <div id="finalAsk"><div class="grid" id="finalGrid"></div>
+      <button class="btn ghost" id="finalSkip" style="margin-top:10px">今回は特に話がなかった</button></div>
+    <p class="hidden" id="finalDone" style="margin:0;font-weight:800;font-size:16px"></p>
+  </div>
+  <div class="cert">
+    <div style="font-size:60px">🏅</div>
+    <div class="small" id="certFor"></div>
+    <div class="ttl" id="certTtl"></div>
+    <p style="line-height:1.8;font-size:14px;margin:8px 0 0" id="certMsg"></p>
+  </div>
+  <div class="handoff" style="margin-top:14px">この画面は、お子さんに見せていただくことを想定しています</div>
+  <div class="card"><p class="sec" id="cZTtl"></p><div class="zukan" id="cZukan"></div></div>
+  <div class="card"><p class="sec">10日間の記録</p><div id="cList"></div></div>
+  <div class="card">
+    <p class="sec">保護者の方へ：アンケート（4問）</p>
+    <div id="surveyQs"></div>
+    <p class="small" style="margin:14px 0 6px;font-weight:700">4. ひとこと感想（任意）</p>
+    <textarea class="txt" id="comment" rows="3" maxlength="200" placeholder="例：毎日のガチャを子どもが楽しみにしていました" style="resize:none"></textarea>
+    <p class="small" style="margin:4px 0 0">※ お子さんやご家族のお名前は書かないでください。</p>
+    <div id="sendWrap" style="margin-top:14px">
+      <button class="btn mint" id="sendBtn" disabled>アンケートを送る</button>
+      <p class="small" id="sendMsg" style="text-align:center;margin:8px 0 0">アンケートに答えると送れるようになります。</p>
+    </div>
+  </div>
+  <div class="card" style="text-align:center">
+    <p class="sec">もっと続けたい方へ</p>
+    <p class="small" style="margin:0 0 12px">次の10日間に進めます。図鑑は新しくなり、これまでの記録はこの端末に残ります。</p>
+    <button class="btn" id="okawariBtn">おかわり（もう10日）</button>
+  </div>
+  <button class="btn ghost" id="reset2">最初からやり直す</button>
+</section>
+
+<div class="toast" id="toast"><div class="big" id="tIc"></div><div class="m" id="tM"></div></div>
+</div>
+
+<script>
+// ▼ 結果を受け取るGoogleスプレッドシート（Apps Script）のURL。空の間は「結果を送る」を表示しない
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxnnnHfBeHXSZLKv-fBD0IsAlbk1k6lZmhotJAR6-hHJsrBc59eYWhZAg2TcB_pw4kvlw/exec";
+
+
+const GR=["小1","小2","小3","小4","小5","小6","中1","中2","中3"];
+const CATS=[["benkyo","📚","勉強"],["tetsudai","🧹","お手伝い"],["tomo","🤝","友達"],["undo","⚽","運動"],["suki","🎨","好きなこと"],["seikatsu","🍚","生活"]];
+const TYPES={
+ dekita:{nm:"できたこと",c:"#FF8A5B",ask:true,list:[
+   ["「今日、何かできたことあった？」","ささいなことでも構いません。「給食を全部食べた」なども立派な「できた」です。"],
+   ["「今日、頑張ったなって思うことは？」","結果ではなく、取り組んだ過程に目を向ける問いかけです。"],
+   ["「昨日より上手にできたことある？」","お子さん自身が成長に気づくきっかけになる問いかけです。"],
+   ["「今日、誰かの役に立てたことある？」","お手伝いや友達への親切など、人との関わりの中での「できた」を聞く問いかけです。"]]},
+ ureshii:{nm:"嬉しいこと",c:"#F59AB5",ask:true,list:[
+   ["「今日、嬉しかったことある？」","「できたこと」より答えやすい、気持ちに目を向ける問いかけです。"],
+   ["「今日一番笑ったのはどんなとき？」","楽しかった出来事を振り返る問いかけです。"]]},
+ erabu:{nm:"選ばせる",c:"#6FB6F0",ask:false,list:[
+   ["「今日の夕ご飯、AとBどっちがいい？」","小さな選択を任せることで、「自分で決めた」という経験が積み重なります。"],
+   ["「お風呂と宿題、どっちを先にする？」","順番をお子さんに決めてもらうだけで構いません。"],
+   ["「寝る前の15分、何に使いたい？」","お子さんが選んだことは、なるべくそのまま尊重してください。"]]},
+ tsutaeru:{nm:"人との関わり",c:"#5CC8A8",ask:true,list:[
+   ["「今日、『ありがとう』って言われたこと、言ったことある？」","人とのやり取りの中でのよさを聞く問いかけです。答えを聞いたら、まずは「そうなんだ」と受け止めてください。"],
+   ["「友だちから、どんな人だって言われる？」","まわりから見た自分のよさを、お子さん自身の言葉で話してもらう問いかけです。"]]},
+ tokuten:{nm:"✨とっておき",c:"#D4A000",ask:true,list:[
+   ["「最近、自分でも『すごい！』と思ったことある？」","当たりの日は、いつもより少しじっくり聞く日です。お子さんが自分で自分を認めた経験を、言葉にしてもらう問いかけです。"],
+   ["「今、夢中になっていることを教えて」","好きなことを話すとき、子どもの表情は変わります。途中で口をはさまず、最後まで聞いてあげてください。"],
+   ["「自分の得意なことって、何だと思う？」","自分のよさを、自分の言葉で言ってもらう問いかけです。すぐ出てこなくても、考える時間を待ってあげてください。"]]},
+ gyaku:{nm:"逆質問",c:"#B79CF0",ask:false,list:[
+   ["今日はお子さんから質問してもらう回です","お子さんから「今日できたことある？」と聞いてもらい、保護者の方が答えてください。大人が自分のよさを言葉にする姿を見せる回です。"]]}
+};
+// 10日間で種類が偏らないよう、出る順番をあらかじめ決めておく
+const PLANS=[
+ ["dekita","erabu","tsutaeru","ureshii","gyaku","dekita","erabu","tsutaeru","gyaku","dekita"],
+ ["ureshii","tsutaeru","dekita","erabu","ureshii","gyaku","dekita","tsutaeru","erabu","dekita"],
+ ["erabu","dekita","ureshii","tsutaeru","dekita","gyaku","ureshii","erabu","tsutaeru","dekita"]];
+// 何周目かによって順番を切り替える（4周目以降はくり返し）
+const plan=()=>PLANS[(S.round-1)%PLANS.length];
+const CAPC=["#FF8A5B","#6FB6F0","#5CC8A8","#F59AB5","#FFC94D","#B79CF0"];
+// ガチャガチャの中のカプセルの位置（左, 上, 傾き）
+const MINI=[[8,74,-20],[40,82,15],[74,78,-5],[108,80,30],[22,46,40],[58,50,-35],[94,48,10],[124,52,-15],[44,18,25],[82,20,-30]];
+
+let S;
+// 端末の日付（例：2026-11-09）
+/* 実施期間（児童生徒のチャレンジ10と同じ期間にする）
+   空欄（""）のときは期間の制限なし。β版の試用中は空欄のまま。
+   例：start:"2027-01-13", end:"2027-01-24"（どちらもその日を含む） */
+const PERIOD={start:"",end:""};
+// お試し用：URLの末尾に ?test を付けて開くと、期間外でも取り組める
+const TRY_ANY=/[?&]test\b/.test(location.search);
+function phase(){
+  if(TRY_ANY)return "open";
+  const t=today();
+  if(PERIOD.start&&t<PERIOD.start)return "before";
+  if(PERIOD.end&&t>PERIOD.end)return "after";
+  return "open";
+}
+const WD="日月火水木金土";
+function jpDate(ymd){const [y,m,d]=ymd.split("-").map(Number);const w=new Date(y,m-1,d).getDay();return `${m}月${d}日（${WD[w]}）`}
+function daysUntil(ymd){const [y,m,d]=ymd.split("-").map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/864e5)}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+// 記録した回数から「何日目か」を決め、今日すでに記録したかどうかを日付で判定する
+function syncDay(){
+  if(!S||!S.grade)return;
+  S.done=S.lastDate===today();
+  // 今日の分が済んでいれば「今日が何日目だったか」、まだなら「次は何日目か」を表示する
+  S.day=Math.max(1,Math.min(10,S.done||S.log.length>=10?S.log.length:S.log.length+1));
+  save();
+}
+function fresh(){const b={};CATS.forEach(c=>b[c[0]]=Math.floor(15+Math.random()*40));return{grade:null,nick:"",day:1,done:false,log:[],cur:null,school:b,survey:null,q2:null,q3:null,comment:"",round:1,history:[]}}
+// 達成画面のアンケート（1〜3は選ぶだけ。S.survey / S.q2 / S.q3 に入る）
+const SURVEY=[
+ ["survey","1. この10日間で、お子さんの「よさ」に気づくことはありましたか？",[["😄","あった"],["🙂","少しあった"],["🤔","あまりなかった"]]],
+ ["q2","2. お子さんとの会話は増えましたか？",[["😄","増えた"],["🙂","少し増えた"],["😐","変わらない"]]],
+ ["q3","3. また同じような企画があったら、参加したいですか？",[["🙌","参加したい"],["🤔","内容による"],["🙅","参加しない"]]]];
+const surveyDone=()=>SURVEY.every(q=>S[q[0]]);
+try{S=JSON.parse(localStorage.getItem("c10p2"))}catch(e){}
+if(!S)S=fresh();
+if(!S.round)S.round=1;if(!S.history)S.history=[];
+// 各周に1回だけの「当たり」の日（3〜9日目のどこか。最初の2日と最終日は外す）
+function pickGold(){S.goldDay=3+Math.floor(Math.random()*7)}
+if(!S.goldDay)pickGold();
+// お試し用：URLの末尾に ?gold を付けて開くと、次のガチャが必ず当たりになる
+const TRY_GOLD=/[?&]gold\b/.test(location.search);
+const isGold=()=>TRY_GOLD||S.day===S.goldDay;
+function save(){try{localStorage.setItem("c10p2",JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const who=()=>S.nick?S.nick+"さん":"お子さん";
+function show(id){["s-start","s-guide","s-home","s-odai","s-cert"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+const cat=k=>CATS.find(c=>c[0]===k);
+
+/* start */
+GR.forEach(g=>{const b=document.createElement("button");b.className="chip";b.textContent=g;b.onclick=()=>{document.querySelectorAll("#gradeGrid .chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.grade=g;$("startBtn").disabled=false};$("gradeGrid").appendChild(b)});
+$("startBtn").onclick=()=>{S.nick=$("nick").value.trim();save();renderHome()};
+
+let guideFrom="s-start";
+$("guideBtn").onclick=()=>{show("s-guide");guideFrom="s-start"};$("guideBack").onclick=()=>guideFrom==="s-home"?renderHome():show("s-start");
+document.querySelectorAll(".osTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".osTabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("g-ios").classList.toggle("hidden",b.dataset.os!=="ios");$("g-android").classList.toggle("hidden",b.dataset.os!=="android")});
+if(/android/i.test(navigator.userAgent)){document.querySelector('[data-os="android"]').click()}
+
+const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(standalone){$("guideBtn").classList.add("hidden");$("guideBtn2").classList.add("hidden")}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+/* home */
+function counts(){const m={};S.log.forEach(l=>l.cat&&(m[l.cat]=(m[l.cat]||0)+1));return m}
+function renderZukan(el,popKey,best){const m=counts();el.innerHTML=CATS.map(c=>{const b=best===c[0],g=m[c[0]]||b;return `<div class="zk${g?" got":""}${b?" best":""}${popKey===c[0]?" pop":""}">${b?`<span class="bb">🏅</span>`:""}<div class="ic">${c[1]}</div><div class="nm">${g?c[2]:"？？？"}</div>${b?`<div class="n" style="color:#B07F00">一番がんばった</div>`:m[c[0]]?`<div class="n">×${m[c[0]]}</div>`:""}</div>`}).join("")}
+function renderHome(popKey){
+  show("s-home");
+  syncDay();
+  $("roundLbl").textContent=S.round>1?S.round+"周目　":"";$("dayNum").textContent=S.day;$("gradeLbl").textContent=S.grade+"の保護者";
+  $("pickMsg").textContent="今日のお題を出そう";
+  setupGacha();renderKiroku();
+  // 期間前は鍵をかけて「○月○日から」と出す。期間後で記録がなければ「終了しました」
+  const ph=phase();
+  // 期間前：ガチャ本体は見せて、ボタンだけ鍵をかける（期待感を持って待ってもらう）
+  $("homeLock").classList.toggle("hidden",ph!=="after");
+  if(ph==="before"){
+    const n=daysUntil(PERIOD.start),[,m,d]=PERIOD.start.split("-").map(Number);
+    $("pickMsg").textContent="どんなお題が出るかな？";
+    $("spinBtn").disabled=true;$("spinBtn").textContent=`🔒 ${m}月${d}日に解禁`;
+    $("handle").onclick=null;
+    $("spinNote").innerHTML=`あと <b>${n}</b> 日！ 子どもたちのチャレンジ10と一緒に始まります`;
+  }else if(ph==="after"){
+    $("lockIc").textContent="🌱";
+    $("lockTtl").textContent="今回の実施期間は終了しました";
+    $("lockMsg").textContent="ご協力ありがとうございました。";
+  }
+  $("homeMain").classList.toggle("hidden",ph==="after"||(ph==="open"&&S.done));$("homeDone").classList.toggle("hidden",!S.done||ph!=="open");
+  $("zukanTtl").textContent="📖 "+who()+"のいいところ図鑑";
+  renderZukan($("zukan"),popKey);
+  const got=Object.keys(counts()).length;
+  $("zukanHint").textContent=got<6?`残り${6-got}分野。普段とは違う場面にも、よさが見つかるかもしれません`:"6分野すべてで、よさが見つかりました";
+  $("stamps").innerHTML=Array.from({length:10},(_,i)=>{const d=S.log.find(l=>l.day===i+1);return `<div class="st${d?" done":""}${d&&d.gold?" gold":""}">${d?"★":i+1}</div>`}).join("");
+  showMinna(S.minnaBump);S.minnaBump=false;loadMinna();
+  // 記録した直後に図鑑に増えたときは、図鑑のタブを開いて見せる
+  tab(popKey?"zukan":"gacha");
+}
+
+/* 学園のよさの木（全家庭の記録を合計した葉っぱ。家庭ごとの件数は出さない） */
+// S.tree = {total, cats:{勉強:n,…}, gyaku:n}。前回の数をすぐ表示し、裏で最新の数を取りに行く
+const LEAFC={benkyo:"#5FA8EC",tetsudai:"#F2B82E",tomo:"#F287AB",undo:"#FF7F4D",suki:"#A98BEA",seikatsu:"#3FBF8F"};
+function showMinna(bump){
+  if(!S.tree&&typeof S.minna==="number")S.tree={total:S.minna,cats:null,gyaku:0};
+  if(!S.tree)return;
+  $("minnaNum").textContent=S.tree.total.toLocaleString();
+  const m=$("minna");m.classList.remove("hidden","bump");
+  if(bump){void m.offsetWidth;m.classList.add("bump")}
+  renderTree();
+}
+$("minna").onclick=()=>tab("tree");
+function loadMinna(){
+  if(!SHEET_URL)return;
+  fetch(SHEET_URL+"?t="+Date.now()).then(r=>r.json()).then(d=>{
+    if(typeof d.total!=="number")return;
+    // 記録した直後（1分以内）は、送信が反映される前の古い数で減って見えないようにする
+    if(S.tree&&d.total<S.tree.total&&Date.now()-(S.minnaAt||0)<60000)return;
+    S.tree={total:d.total,cats:d.cats||null,gyaku:d.gyaku||0};S.minna=d.total;save();showMinna()
+  }).catch(()=>{});
+}
+// 自分の1回を、すぐ木に足して見せる（正しい数は次に取得したときに置き換わる）
+function addLeaf(c){
+  if(!S.tree)return;
+  S.tree.total++;
+  if(c.cat&&S.tree.cats){const nm=cat(c.cat)[2];S.tree.cats[nm]=(S.tree.cats[nm]||0)+1}
+  else if(c.type==="gyaku")S.tree.gyaku++;
+  S.minna=S.tree.total;S.minnaAt=Date.now();S.minnaBump=true;S.newLeaf=c.cat||(c.type==="gyaku"?"gyaku":"bud");
+}
+function renderTree(){
+  const t=S.tree;if(!t)return;
+  const T=t.total;
+  const st=T<30?0:T<150?1:T<500?2:3;
+  const stName=["芽","若木","木","大きな木"][st];
+  const R=[46,66,86,104][st],H=[34,62,86,104][st],TW=[7,12,17,22][st];
+  const cx=160,gy=286,cy=gy-H-R*0.72;
+  // 葉っぱの種類ごとの数（多いときは150枚までに縮めて描く）
+  const kinds=[];
+  const catsKnown=!!t.cats;
+  let used=0;
+  if(catsKnown)CATS.forEach(c=>{const n=t.cats[c[2]]||0;if(n)kinds.push([c[0],n]);used+=n});
+  if(t.gyaku){kinds.push(["gyaku",t.gyaku]);used+=t.gyaku}
+  if(T-used>0)kinds.push(["bud",T-used]);
+  const N=Math.min(T,150);
+  let marks=[];
+  kinds.forEach(([k,n])=>{const m=Math.max(1,Math.round(n/T*N));for(let i=0;i<m;i++)marks.push(k)});
+  // 色が混ざるように、決まった順番で並べ替える（毎回同じ並びになる）
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  marks=marks.map(k=>[rnd(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const leaf=(k,x,y,rot,cls)=>{
+    const tr=`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot})`;
+    if(k==="gyaku")return `<path class="lf ${cls}" transform="${tr} scale(.9)" d="M0,6 C-9,-1 -6,-9 0,-4 C6,-9 9,-1 0,6Z" fill="#FF6F91" stroke="#fff" stroke-width="1"/>`;
+    if(k==="bud")return `<circle class="lf ${cls}" transform="${tr}" r="3.6" fill="#FFE3EC" stroke="#F4A3BC" stroke-width="1.2"/>`;
+    const col=catsKnown?LEAFC[k]:"#4CB782";
+    return `<path class="lf ${cls}" transform="${tr}" d="M0,-8 Q6,0 0,8 Q-6,0 0,-8Z" fill="${col}" stroke="#fff" stroke-width=".8"/>`;
+  };
+  let leaves="";
+  marks.forEach((k,i)=>{
+    const r=R*0.92*Math.sqrt((i+0.5)/marks.length),a=i*2.39996;
+    const x=cx+r*Math.cos(a),y=cy+r*0.82*Math.sin(a);
+    leaves+=leaf(catsKnown||k==="gyaku"||k==="bud"?k:"x",x,y,Math.round((a*57)%360),"");
+  });
+  if(S.newLeaf){leaves+=leaf(S.newLeaf,cx+R*0.35,cy-R*0.45,20,"new")}
+  const crown=st===0?"":`<ellipse cx="${cx}" cy="${cy}" rx="${R*1.05}" ry="${R*0.9}" fill="#E6F4E0"/><ellipse cx="${cx-R*0.45}" cy="${cy+R*0.2}" rx="${R*0.6}" ry="${R*0.5}" fill="#DCEFD3"/><ellipse cx="${cx+R*0.45}" cy="${cy+R*0.15}" rx="${R*0.6}" ry="${R*0.5}" fill="#DCEFD3"/>`;
+  const trunk=st===0
+    ?`<path d="M${cx},${gy} C${cx-2},${gy-20} ${cx+3},${gy-28} ${cx},${cy+R*0.5}" stroke="#7BBE6A" stroke-width="5" fill="none" stroke-linecap="round"/>`
+    :`<path d="M${cx-TW},${gy} C${cx-TW*0.6},${gy-H*0.5} ${cx-TW*0.4},${cy+R*0.4} ${cx-3},${cy+R*0.2} L${cx+3},${cy+R*0.2} C${cx+TW*0.4},${cy+R*0.4} ${cx+TW*0.6},${gy-H*0.5} ${cx+TW},${gy}Z" fill="#A9774E"/>`;
+  $("treeSvg").innerHTML=`<svg viewBox="0 0 320 300" role="img" aria-label="学園のよさの木"><ellipse cx="${cx}" cy="${gy+2}" rx="120" ry="10" fill="#EFE3D3"/>${crown}${trunk}${leaves}</svg>`;
+  $("treeSub").textContent=`学園のみんなで ${T.toLocaleString()} 枚（いまは「${stName}」）`;
+  // 多い分野・少ない分野
+  if(catsKnown&&used>0){
+    const arr=CATS.map(c=>[c,t.cats[c[2]]||0]).sort((a,b)=>b[1]-a[1]);
+    const top=arr[0],low=arr[arr.length-1];
+    $("treeNote").textContent=`いま多いのは${top[0][1]}${top[0][2]}、これからは${low[0][1]}${low[0][2]}の葉っぱ`;
+    $("treeLegend").innerHTML=CATS.map(c=>`<div><i style="background:${LEAFC[c[0]]}"></i>${c[1]} ${c[2]}<span>${(t.cats[c[2]]||0).toLocaleString()}</span></div>`).join("")
+      +`<div><i style="background:#FF6F91;border-radius:2px"></i>♡ 逆質問<span>${(t.gyaku||0).toLocaleString()}</span></div><div><i style="background:#FFE3EC;border:1.5px solid #F4A3BC"></i>つぼみ<span>${Math.max(0,T-used).toLocaleString()}</span></div>`;
+  }else{
+    $("treeNote").textContent=catsKnown?"最初の葉っぱを待っています":"葉っぱの色分けは準備中です";
+    $("treeLegend").innerHTML="";
+  }
+}
+
+/* ガチャガチャ：ハンドル（本体のどこでも可）を押すと回って、カプセルが出てくる */
+function setupGacha(){
+  const g=$("gacha");g.classList.remove("busy");g.querySelectorAll(".atari,.popc,.tapme").forEach(e=>e.remove());
+  $("handle").classList.remove("turn");$("outlet").innerHTML="";$("globe").classList.remove("shake");
+  $("globe").innerHTML=MINI.map((m,i)=>`<div class="mini" style="left:${m[0]}px;top:${m[1]}px;rotate:${m[2]}deg;background:${CAPC[i%CAPC.length]}"></div>`).join("");
+  $("spinBtn").disabled=false;$("spinBtn").textContent="🎰 ガチャをまわす！";
+  $("spinNote").textContent="1日1回。出たお題で、お子さんに声をかけてみよう";
+  $("spinBtn").onclick=$("handle").onclick=spin;
+}
+// ガチャを回す → カプセルが転がり出る → タップすると開いてお題が出る
+function spin(){
+  const g=$("gacha");
+  if(g.classList.contains("busy"))return;g.classList.add("busy");
+  const gold=isGold(),color=gold?"gold":CAPC[Math.floor(Math.random()*CAPC.length)];
+  $("spinBtn").disabled=true;$("spinBtn").textContent="ガラガラ…";
+  $("handle").classList.add("turn");$("globe").classList.add("shake");
+  if(navigator.vibrate)navigator.vibrate(30);
+  setTimeout(()=>{
+    const c=document.createElement("button");c.className="popc"+(gold?" goldc":"");c.setAttribute("aria-label","カプセルを開ける");
+    if(!gold)c.style.background=color;
+    c.onclick=()=>openOdai(color);
+    g.appendChild(c);
+    setTimeout(()=>g.insertAdjacentHTML("beforeend",`<div class="tapme">👆 タップして開ける！</div>`),700);
+    $("spinBtn").textContent="カプセルをタップしてね";
+    $("spinNote").textContent=gold?"金色のカプセルは、各周に1回だけの当たりです":"出てきたカプセルを押すと、お題が出ます";
+    if(gold){g.insertAdjacentHTML("beforeend",`<div class="atari">✨ 当たり！ ✨</div>`);confetti(40);if(navigator.vibrate)navigator.vibrate([40,60,40])}
+  },950);
+}
+/* 下のタブ */
+function tab(name){
+  if(name==="tree"){renderTree();setTimeout(()=>{if(S.newLeaf){S.newLeaf=null;save()}},1500)}
+  ["gacha","zukan","tree","kiroku"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==name));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("guideBtn2").onclick=()=>{show("s-guide");guideFrom="s-home"};
+function renderKiroku(){
+  $("kTtl").textContent="🗒️ "+(S.round>1?S.round+"周目の":"")+"きろく";
+  $("kList").innerHTML=S.log.length?S.log.slice().reverse().map(l=>`<div class="li"><span>${l.day}日目</span><div>${l.gold?"✨":""}${TYPES[l.type].nm}${l.cat?"　"+cat(l.cat)[1]+" "+cat(l.cat)[2]:""}<div class="small">${l.q}</div></div></div>`).join("")
+    :`<p class="small" style="margin:0">まだ記録はありません。ガチャを回して、最初のお題に取り組んでみましょう。</p>`;
+  if(S.history.length)$("kList").insertAdjacentHTML("beforeend",`<p class="small" style="margin:10px 0 0">これまでに ${S.history.length} 周（${S.history.reduce((a,h)=>a+h.log.length,0)}回）取り組みました。</p>`);
+}
+
+/* odai */
+function openOdai(color){
+  const gold=color==="gold",type=gold?"tokuten":plan()[S.day-1],o=TYPES[type],item=o.list[Math.floor(Math.random()*o.list.length)];
+  S.cur={type,q:item[0],pred:null,cat:null,gold};
+  show("s-odai");$("dayNum2").textContent=S.day;
+  ["odaiBox","didWrap","catWrap"].forEach(i=>$(i).classList.add("hidden"));
+  const cb=$("capbig");cb.classList.remove("hidden","open");cb.style.animation="none";void cb.offsetWidth;cb.style.animation="";
+  $("capTop").classList.toggle("goldc",gold);$("capTop").style.background=gold?"":color;
+  setTimeout(()=>cb.classList.add("open"),650);
+  setTimeout(()=>{
+    cb.classList.add("hidden");
+    $("oTag").textContent=o.nm;$("oTag").style.background=o.c;$("oQ").textContent=item[0];$("oHint").textContent=item[1];$("oAim").open=false;
+    $("odaiBox").classList.remove("hidden");
+    $("didWrap").classList.remove("hidden");
+  },1200);
+}
+function chips(el,fn){el.innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.className="chip";b.innerHTML=`<span class="ic">${c[1]}</span>${c[2]}`;b.onclick=()=>fn(c[0]);el.appendChild(b)})}
+$("didBtn").onclick=()=>{$("didWrap").classList.add("hidden");const o=TYPES[S.cur.type];if(o.ask||o.cat)showCat();else finish()};
+function showCat(){
+  $("catWrap").classList.remove("hidden");
+  $("catTtl").textContent="お子さんの話は、どの分野のことでしたか？";
+  $("catSkip").textContent="今回は特に話がなかった";
+  chips($("catGrid"),k=>{S.cur.cat=k;finish()});
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+$("catSkip").onclick=()=>{S.cur.cat=null;finish()};
+function finish(){
+
+  const c=S.cur;S.log.push({day:S.day,type:c.type,q:c.q,cat:c.cat,date:today(),gold:!!c.gold});
+  S.done=true;S.lastDate=today();
+  // 自分の1回をすぐ合計に足して見せる（正しい数は次に取得したときに置き換わる）
+  addLeaf(c);
+  save();autoSend();
+  toast(c.cat?cat(c.cat)[1]:"🌳",c.cat?"図鑑と学園の木に記録しました":"学園の木に記録しました");confetti();
+  setTimeout(()=>{if(S.log.length>=10){renderCert();confetti(60)}else renderHome(c.cat)},1300);
+};
+
+/* 結果の送信 */
+function uid(){if(!S.uid){S.uid=Math.random().toString(36).slice(2,10);save()}return S.uid}
+function updateSend(){
+  $("sendWrap").classList.toggle("hidden",!SHEET_URL);
+  $("sendBtn").disabled=!surveyDone();
+  if(S.sent)$("sendMsg").innerHTML="✅ 送信しました。ご協力ありがとうございました。<br>（もう一度送ると、前の内容が上書きされます）";
+  else if(surveyDone())$("sendMsg").innerHTML="回答がそろいました。ボタンを押して送ってください。";
+  else $("sendMsg").innerHTML="1〜3に答えると送れるようになります。";
+}
+// 記録の内容をスプレッドシートへ送る（同じ端末からの送信は1行に上書きされる）
+function payload(){
+  const cats={};CATS.forEach(c=>cats[c[2]]=0);S.log.forEach(l=>{if(l.cat)cats[cat(l.cat)[2]]++});
+  const asked=S.log.filter(l=>TYPES[l.type].ask||TYPES[l.type].cat);
+  const dates=S.log.map(l=>l.date).filter(Boolean);
+  const data={uid:uid(),round:S.round,grade:S.grade,count:S.log.length,start:dates[0]||"",end:dates[dates.length-1]||"",cats,
+    none:asked.filter(l=>!l.cat).length,final:S.final&&S.final!=="none"?cat(S.final)[2]:(S.final?"話なし":""),survey:S.survey,q2:S.q2||"",q3:S.q3||"",comment:(S.comment||"").slice(0,200),
+    days:S.log.map(l=>TYPES[l.type].nm+(l.cat?"："+cat(l.cat)[2]:(TYPES[l.type].ask||TYPES[l.type].cat)?"：話なし":""))};
+  return data;
+}
+function post(data){return fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})}
+// 毎回の記録のあとに自動で送る（失敗しても画面には出さない。次の記録のときにまとめて送られる）
+function autoSend(){if(SHEET_URL)post(payload()).catch(()=>{})}
+$("sendBtn").onclick=()=>{
+  const data=payload();
+  $("sendBtn").disabled=true;$("sendBtn").textContent="送信中…";
+  post(data)
+    .then(()=>{S.sent=true;save();$("sendBtn").textContent="アンケートを送る";updateSend();toast("✅","送信しました")})
+    .catch(()=>{$("sendBtn").textContent="アンケートを送る";$("sendBtn").disabled=false;$("sendMsg").textContent="送信できませんでした。電波の良い所で、もう一度押してください。"});
+};
+
+/* cert */
+function renderCert(){
+  show("s-cert");
+  $("certFor").textContent="保護者も一緒にチャレンジ10";
+  const days=Math.min(10,S.log.length);
+  $("certTtl").textContent=(S.nick?S.nick+"さんの":"")+(S.round>1?S.round+"周目の":"")+days+"のできた";
+  const n=S.log.filter(l=>l.cat).length,g=Object.keys(counts()).length;
+  $("certMsg").innerHTML=`${days}日間で <b>${n}個</b> の「できた」と<br><b>${g}種類</b> のいいところが見つかりました。<br>おうちの人と一緒に、よく頑張りました！`;
+  $("cZTtl").textContent="📖 "+who()+"のいいところ図鑑";renderZukan($("cZukan"),null,S.final);
+  renderFinal();
+  $("cList").innerHTML=S.log.map(l=>`<div class="li"><span>${l.day}日目</span><div>${TYPES[l.type].nm}${l.cat?"　"+cat(l.cat)[1]+" "+cat(l.cat)[2]:""}</div></div>`).join("");
+  $("surveyQs").innerHTML="";
+  SURVEY.forEach(([key,text,opts],qi)=>{
+    $("surveyQs").insertAdjacentHTML("beforeend",`<p class="small" style="margin:${qi?14:0}px 0 6px;font-weight:700">${text}</p><div class="grid" id="sq-${key}"></div>`);
+    opts.forEach(([ic,nm])=>{const b=document.createElement("button");b.className="chip"+(S[key]===nm?" on":"");b.innerHTML=`<span class="ic">${ic}</span>${nm}`;
+      b.onclick=()=>{S[key]=nm;save();document.querySelectorAll("#sq-"+key+" .chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");updateSend()};
+      $("sq-"+key).appendChild(b)});
+  });
+  $("comment").value=S.comment||"";
+  $("comment").oninput=()=>{S.comment=$("comment").value;save()};
+  updateSend();
+}
+
+/* 最後の質問：この10日間で、一番がんばったことは何？（S.final に分野、話がなければ "none"） */
+function renderFinal(){
+  const done=!!S.final;
+  $("finalAsk").classList.toggle("hidden",done);$("finalDone").classList.toggle("hidden",!done);
+  if(done){const c=S.final==="none"?null:cat(S.final);$("finalDone").innerHTML=c?`🏅 一番がんばったこと：${c[1]} ${c[2]}`:"答えてくれてありがとう。またゆっくり聞いてみてください。"}
+  chips($("finalGrid"),k=>setFinal(k));
+}
+function setFinal(k){
+  S.final=k;save();
+  renderFinal();renderZukan($("cZukan"),k==="none"?null:k,S.final);
+  if(k!=="none"){confetti(40);toast("🏅","一番がんばったことを記録しました")}
+  autoSend();
+}
+$("finalSkip").onclick=()=>setFinal("none");
+
+/* おかわり：次の10日間へ進む */
+// おかわり（もう10日）は、今回は使わない（需要があれば次回 true にする）
+const OKAWARI=false;
+if(!OKAWARI)$("okawariBtn").closest(".card").classList.add("hidden");
+$("okawariBtn").onclick=()=>{
+  if(!confirm("次の10日間に進みますか？\n（これまでの記録は残ります）"))return;
+  S.history.push({round:S.round,log:S.log,final:S.final,survey:S.survey,q2:S.q2,q3:S.q3,comment:S.comment});
+  S.round++;S.log=[];S.final=null;S.survey=null;S.q2=null;S.q3=null;S.comment="";S.sent=false;S.cur=null;pickGold();
+  // 今日すでに記録した場合は、次の1日目は明日から
+  save();renderHome();
+};
+
+/* demo */
+// アプリを開いたまま日付をまたいだ場合も、画面に戻ったときに次の日へ進める
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.grade&&S.log.length<10&&!$("s-home").classList.contains("hidden")){syncDay();phase()==="after"&&S.log.length?renderCert():renderHome()}});
+function resetAll(){const keep=S.uid;try{localStorage.removeItem("c10p2")}catch(e){}S=fresh();pickGold();if(keep){S.uid=keep;save()}document.querySelectorAll("#gradeGrid .chip").forEach(x=>x.classList.remove("on"));$("startBtn").disabled=true;$("nick").value="";show("s-start")}
+$("reset2").onclick=resetAll;
+$("resetLink").onclick=e=>{e.preventDefault();if(confirm("これまでの記録をすべて消して、最初からやり直しますか？\n（消した記録は元に戻せません）"))resetAll()};
+
+function toast(i,m){$("tIc").textContent=i;$("tM").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1100)}
+function confetti(n=26){for(let i=0;i<n;i++){const c=document.createElement("div");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=["#FF8A5B","#FFB347","#5CC8A8","#6FB6F0","#F59AB5"][i%5];c.style.animationDuration=(1.4+Math.random()*1.4)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3000)}}
+
+if(S.grade){syncDay();(S.log.length>=10||(phase()==="after"&&S.log.length))?renderCert():renderHome()}
+</script>
+</body>
+</html>
